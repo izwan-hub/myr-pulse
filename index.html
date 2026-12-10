@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYR Pulse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1{color:#55e6a5;margin-bottom:5px}
+.card{background:#151d32;border:1px solid #293650;border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.big{font-size:24px;font-weight:bold;margin-top:8px}
+.green{color:#55e6a5}.red{color:#ff7185}.muted{color:#9ba9c5}
+button{background:#55e6a5;color:#07130e;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+select,input{background:#0b1020;color:white;border:1px solid #42506b;padding:10px;border-radius:8px;width:100%;margin:6px 0}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:11px 5px;border-bottom:1px solid #293650}
+.small{font-size:12px;color:#9ba9c5}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>MYR PULSE</h1><div class="muted">Crypto Scalping Dashboard</div></div>
+ <div class="small">PAPER TRADING · LIVE OFF</div>
+</header>
+
+<div class="card">
+ <div class="green">● PAPER MODE ACTIVE</div>
+ <p class="small">Market feed belum disambungkan. Tiada harga atau signal live dipaparkan.</p>
+</div>
+
+<div class="grid">
+ <div class="card"><div class="muted">Paper Balance</div><div class="big">RM500.00</div></div>
+ <div class="card"><div class="muted">Daily Loss Limit</div><div class="big">RM10.00</div></div>
+ <div class="card"><div class="muted">Max Risk / Trade</div><div class="big">RM5.00</div></div>
+ <div class="card"><div class="muted">Open Positions</div><div class="big" id="positions">0</div></div>
+</div>
+
+<div class="card">
+ <h3>Market Scanner</h3>
+ <label class="small">Trading Pair</label>
+ <select id="pair">
+  <option>BTC/MYR</option><option>ETH/MYR</option>
+  <option>SOL/MYR</option><option>XRP/MYR</option>
+  <option>ADA/MYR</option><option>DOGE/MYR</option>
+  <option>LINK/MYR</option><option>LTC/MYR</option>
+ </select>
+ <label class="small">Timeframe</label>
+ <select><option>M5</option><option>M15</option></select>
+ <div class="card">
+  <div class="muted">Signal</div>
+  <div class="big">WAIT</div>
+  <p class="small">Waiting for verified market data.</p>
+ </div>
+ <p class="small">Planned indicators: EMA 9/21 · RSI 14 · VWAP · ATR 14 · RVOL · Support/Resistance.</p>
+</div>
+
+<div class="card">
+ <h3>Paper Trading</h3>
+ <p class="small">Simulation only. No real orders are sent.</p>
+ <label class="small">Entry price (RM)</label>
+ <input id="entry" type="number" placeholder="Enter simulated price">
+ <label class="small">Stop loss (RM)</label>
+ <input id="sl" type="number" placeholder="Stop loss price">
+ <label class="small">Take profit (RM)</label>
+ <input id="tp" type="number" placeholder="Take profit price">
+ <button onclick="startTrade()">BUY · PAPER</button>
+ <p id="result" class="small">No paper position opened.</p>
+</div>
+
+<div class="card">
+ <h3>Trade Journal</h3>
+ <table><thead><tr><th>Pair</th><th>Entry</th><th>Status</th></tr></thead>
+ <tbody id="journal"><tr><td colspan="3" class="muted">No trades yet</td></tr></tbody></table>
+</div>
+
+<script>
+let trades=[];
+function startTrade(){
+ const entry=Number(document.getElementById('entry').value);
+ const sl=Number(document.getElementById('sl').value);
+ const tp=Number(document.getElementById('tp').value);
+ const pair=document.getElementById('pair').value;
+ const risk=Math.abs(entry-sl);
+ if(!entry||!sl||!tp||entry===sl||entry<=0||sl<=0||tp<=0){
+  document.getElementById('result').textContent='Please enter valid prices.';
+  return;
+ }
+ if(risk/entry*500>5){
+  document.getElementById('result').textContent='Risk too high. Adjust stop loss to keep risk within RM5.';
+  return;
+ }
+ trades.push({pair,entry});
+ document.getElementById('positions').textContent=trades.length;
+ document.getElementById('journal').innerHTML=trades.map(t=>
+  `<tr><td>${t.pair}</td><td>RM${t.entry}</td><td class="green">OPEN</td></tr>`
+ ).join('');
+ document.getElementById('result').textContent='Paper position recorded. This is a basic simulation.';
+}
+</script>
+</body>
+</html>
