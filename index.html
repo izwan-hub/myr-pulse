@@ -128,7 +128,7 @@ function save(key,val){
 }
 let history=load("mypulse_v3_history",[]);
 let positions=load("mypulse_v3_positions",[]);
-
+let closedTrades=load("mypulse_v31_closed_trades",[]);
 function fmt(n){
  return Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
 }
@@ -247,6 +247,39 @@ function recordSignals(data){
  save("mypulse_v3_history",history);
 }
 function renderHistory(){
+ 
+function renderPerformance(){
+ const total=closedTrades.length;
+ const wins=closedTrades.filter(t=>t.pnl>0).length;
+ const losses=closedTrades.filter(t=>t.pnl<0).length;
+ const winrate=total?((wins/total)*100):0;
+ const totalPL=closedTrades.reduce((sum,t)=>sum+t.pnl,0);
+
+ document.getElementById("winrate").textContent=
+  winrate.toFixed(1)+"%";
+
+ document.getElementById("closedtrades").textContent=total;
+
+ const pl=document.getElementById("totalpl");
+ pl.textContent=(totalPL>=0?"+":"")+totalPL.toFixed(2)+"%";
+ pl.className="value "+(totalPL>=0?"green":"red");
+
+ document.getElementById("winloss").textContent=
+  wins+" / "+losses;
+
+ document.getElementById("closedhistory").innerHTML=
+  total?closedTrades.slice(0,15).map(t=>
+   `<div class="item">
+    <b>${t.symbol.replace("USDT","")} · ${t.side}</b>
+    <span class="${t.pnl>=0?"green":"red"}">
+     ${t.pnl>=0?"+":""}${t.pnl.toFixed(2)}%
+    </span><br>
+    <small>Entry: $${fmt(t.entry)} · Exit: $${fmt(t.exit)}</small><br>
+    <small>${new Date(t.time).toLocaleString()}</small>
+   </div>`
+  ).join(""):"No closed trades yet.";
+}
+
  document.getElementById("history").innerHTML=history.length?
  history.slice(0,12).map(h=>
  `<div class="item"><b>${h.symbol.replace("USDT","")}</b> ·
@@ -284,14 +317,37 @@ function openPosition(symbol,side){
  save("mypulse_v3_positions",positions);
  renderPositions();
 }
+
 function closePosition(i){
  const p=positions[i];
  const current=lastResults.find(x=>x.symbol===p.symbol)?.price||p.entry;
- const pct=(p.side==="LONG"?(current-p.entry):(p.entry-current))/p.entry*100;
- alert("Virtual position closed. Simulated P/L: "+pct.toFixed(2)+"%");
+ const pnl=(p.side==="LONG"
+  ?(current-p.entry)
+  :(p.entry-current))/p.entry*100;
+
+ const trade={
+  symbol:p.symbol,
+  side:p.side,
+  entry:p.entry,
+  exit:current,
+  pnl:Number(pnl.toFixed(2)),
+  time:new Date().toISOString()
+ };
+
+ closedTrades.unshift(trade);
+ closedTrades=closedTrades.slice(0,200);
+
+ save("mypulse_v31_closed_trades",closedTrades);
+
+ alert("Virtual trade closed. Simulated P/L: "+pnl.toFixed(2)+"%");
+
  positions.splice(i,1);
  save("mypulse_v3_positions",positions);
+
  renderPositions();
+ renderPerformance();
+}
+
 }
 async function scan(){
  if(busy)return;
@@ -375,6 +431,7 @@ async function scan(){
 }
 renderHistory();
 renderPositions();
+renderPerformance();
 scan();
 setInterval(scan,60000);
 </script>
