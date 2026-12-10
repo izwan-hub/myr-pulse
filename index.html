@@ -3,167 +3,233 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYR-PULSE AI Trading</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYR-PULSE V2</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:#e8edf7;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#111a2b;border-bottom:1px solid #26344c}
-h1{margin:0;color:#55e6b0;font-size:25px;letter-spacing:1px}
-.sub{color:#8c9bb3;font-size:12px;margin-top:7px}
-main{padding:18px;max-width:1100px;margin:auto}
+header{background:#111a2b;padding:22px;border-bottom:1px solid #26344c}
+h1{margin:0;color:#55e6b0;font-size:25px}
+.sub,small{color:#91a0b8}
+main{max-width:1100px;margin:auto;padding:18px}
 h2{font-size:17px;margin:25px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:#121c2d;padding:16px;border:1px solid #26344c;border-radius:12px}
-.card small{color:#91a0b8}
+.card{background:#121c2d;border:1px solid #26344c;border-radius:12px;padding:16px}
 .value{font-size:22px;font-weight:bold;margin-top:9px}
-.green{color:#55e6b0}.red{color:#ff687d}.muted{color:#94a3b8}
-button{background:#55e6b0;color:#08121b;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
-.status{font-size:12px;color:#91a0b8;margin-top:12px}
+.green{color:#55e6b0}.red{color:#ff687d}.muted{color:#a0aec0}
+button{background:#55e6b0;color:#08121b;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
 .tablewrap{overflow-x:auto;background:#121c2d;border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #26344c}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #26344c}
 th{color:#91a0b8}
-.signal{font-weight:bold}
-footer{color:#77869d;font-size:11px;padding:25px 0;line-height:1.6}
+.bar{height:8px;background:#26344c;border-radius:10px;margin-top:10px;overflow:hidden}
+.fill{height:100%;background:#55e6b0}
+.status{font-size:12px;margin-top:15px;color:#91a0b8;line-height:1.6}
+footer{font-size:11px;color:#77869d;line-height:1.7;margin-top:25px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header>
 <h1>MYR-PULSE ⚡</h1>
-<div class="sub">AI CRYPTO MARKET INTELLIGENCE · V1.0</div>
+<div class="sub">ADVANCED MARKET INTELLIGENCE · V2.0</div>
 </header>
-
 <main>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
 <h2>Market Overview</h2>
-<button onclick="scan()">↻ Refresh</button>
+<button onclick="scan()">↻ SCAN</button>
 </div>
-
 <div class="grid">
-<div class="card"><small>BTC PRICE</small><div class="value" id="btc">Loading...</div></div>
-<div class="card"><small>ETH PRICE</small><div class="value" id="eth">Loading...</div></div>
-<div class="card"><small>MARKET SCANNER</small><div class="value" id="total">0 / 8</div></div>
-<div class="card"><small>LAST UPDATE</small><div class="value" style="font-size:15px" id="updated">--</div></div>
+<div class="card"><small>BTC PRICE</small><div class="value" id="btc">--</div></div>
+<div class="card"><small>ETH PRICE</small><div class="value" id="eth">--</div></div>
+<div class="card"><small>STRONG SETUPS</small><div class="value green" id="strong">0</div></div>
+<div class="card"><small>SCANNED COINS</small><div class="value" id="count">0/8</div></div>
 </div>
-
-<h2>Live Crypto Scanner</h2>
+<h2>Multi-Timeframe Scanner</h2>
 <div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>COIN</th><th>PRICE (USDT)</th>
-<th>24H CHANGE</th><th>RSI</th>
-<th>AI SIGNAL</th>
-</tr>
-</thead>
-<tbody id="results">
-<tr><td colspan="5">Connecting to market data...</td></tr>
-</tbody>
+<thead><tr>
+<th>COIN</th><th>PRICE</th><th>15M</th><th>1H</th>
+<th>4H</th><th>1D</th><th>SCORE</th><th>SIGNAL</th>
+</tr></thead>
+<tbody id="results"><tr><td colspan="8">Connecting...</td></tr></tbody>
 </table>
 </div>
-
-<h2>Trading Analysis</h2>
+<h2>Intelligence Summary</h2>
 <div class="grid">
-<div class="card"><small>BUY SIGNALS</small><div class="value green" id="buys">0</div></div>
-<div class="card"><small>SELL SIGNALS</small><div class="value red" id="sells">0</div></div>
-<div class="card"><small>HOLD SIGNALS</small><div class="value" id="holds">0</div></div>
-<div class="card"><small>DATA SOURCE</small><div class="value" style="font-size:15px">Binance API</div></div>
+<div class="card"><small>BUY SETUPS</small><div class="value green" id="buys">0</div></div>
+<div class="card"><small>SELL SETUPS</small><div class="value red" id="sells">0</div></div>
+<div class="card"><small>HOLD / WAIT</small><div class="value" id="holds">0</div></div>
+<div class="card"><small>SCAN STATUS</small><div class="value" style="font-size:15px" id="scanstatus">Ready</div></div>
 </div>
-
-<h2>Signal Details</h2>
-<div id="details" class="card">
-Waiting for market analysis...
-</div>
-
-<div class="status" id="status">Initializing scanner...</div>
-
+<h2>Detailed Analysis</h2>
+<div id="details" class="card">Waiting for scan...</div>
+<div class="status" id="status">Initializing...</div>
 <footer>
-MYR-PULSE AI Trading V1.0<br>
-Signals use EMA 9, EMA 21 and RSI (14). This is an experimental technical analysis system, not a prediction guarantee or financial advice. Stop loss and take profit must be independently verified. Paper trading recommended.
+MYR-PULSE V2.0 · Experimental technical analysis engine.<br>
+Scoring: EMA trend, RSI momentum, MACD confirmation, relative volume and timeframe agreement.<br>
+BUY ≥ 70 · SELL ≤ 30 · HOLD 31–69.<br>
+Scores are heuristic indicators, not probabilities of profit. No trade execution. Backtesting and paper trading required before real funds.
 </footer>
 </main>
-
 <script>
 const coins=["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","ADAUSDT","LINKUSDT"];
-const money=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
-const ema=(values,period)=>{
- let k=2/(period+1),v=values[0];
- for(let i=1;i<values.length;i++)v=values[i]*k+v*(1-k);
+const frames=["15m","1h","4h","1d"];
+const base="https://api.binance.com/api/v3/";
+let busy=false;
+
+const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:5});
+
+function ema(a,p){
+ let k=2/(p+1),v=a[0];
+ for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);
  return v;
-};
-function rsi(values){
- let gains=0,losses=0;
- for(let i=values.length-14;i<values.length;i++){
- let d=values[i]-values[i-1];
- if(d>0)gains+=d;else losses-=d;
+}
+function rsi(a){
+ let g=0,l=0;
+ for(let i=a.length-14;i<a.length;i++){
+ let d=a[i]-a[i-1];
+ if(d>0)g+=d;else l-=d;
  }
- if(losses===0)return 100;
- return 100-(100/(1+(gains/14)/(losses/14)));
+ if(l===0)return 100;
+ if(g===0)return 0;
+ return 100-100/(1+g/l);
 }
-async function getCoin(symbol){
- const base="https://api.binance.com/api/v3/";
- const [ticker,kline]=await Promise.all([
- fetch(base+"ticker/24hr?symbol="+symbol),
- fetch(base+"klines?symbol="+symbol+"&interval=1h&limit=100")
+function indicators(rows){
+ const c=rows.slice(0,-1);
+ const close=c.map(x=>Number(x[4]));
+ const vol=c.map(x=>Number(x[5]));
+ if(close.length<60)throw Error("Insufficient candles");
+
+ const e9=ema(close.slice(-40),9);
+ const e21=ema(close.slice(-60),21);
+ const macdLine=[];
+
+ for(let i=25;i<close.length;i++){
+  const sample=close.slice(0,i+1);
+  macdLine.push(ema(sample.slice(-40),12)-ema(sample.slice(-60),26));
+ }
+
+ const macd=macdLine[macdLine.length-1];
+ const signal=ema(macdLine.slice(-30),9);
+ const avg=vol.slice(-21,-1).reduce((a,b)=>a+b,0)/20;
+
+ return {
+  trend:e9>e21?"BULL":"BEAR",
+  rsi:rsi(close),
+  macd:macd>signal?"BULL":"BEAR",
+  volume:avg>0?vol[vol.length-1]/avg:1
+ };
+}
+async function candles(symbol,interval){
+ const r=await fetch(base+"klines?symbol="+symbol+
+ "&interval="+interval+"&limit=100");
+ if(!r.ok)throw Error("API "+r.status);
+ return indicators(await r.json());
+}
+async function ticker(symbol){
+ const r=await fetch(base+"ticker/price?symbol="+symbol);
+ if(!r.ok)throw Error("Price unavailable");
+ return Number((await r.json()).price);
+}
+async function analyze(symbol){
+ const [price,...tf]=await Promise.all([
+ ticker(symbol),...frames.map(f=>candles(symbol,f))
  ]);
- if(!ticker.ok||!kline.ok)throw Error("Market data unavailable");
- const t=await ticker.json(),k=await kline.json();
- const closes=k.map(x=>Number(x[4]));
- const price=Number(t.lastPrice);
- const e9=ema(closes.slice(-40),9);
- const e21=ema(closes.slice(-60),21);
- const r=rsi(closes);
- let signal="HOLD";
- if(e9>e21&&r>=50&&r<=68)signal="BUY";
- else if(e9<e21&&r>=32&&r<=50)signal="SELL";
- return {symbol,price,change:Number(t.priceChangePercent),rsi:r,e9,e21,signal};
+ const [m15,h1,h4,d1]=tf;
+ let score=0;
+
+ if(d1.trend==="BULL")score+=20;
+ if(h4.trend==="BULL")score+=20;
+ if(h1.trend==="BULL")score+=15;
+ if(m15.trend==="BULL")score+=10;
+ if(h1.macd==="BULL")score+=15;
+ if(h1.rsi>=50&&h1.rsi<=68)score+=10;
+ if(h1.volume>=1.2)score+=10;
+
+ if(d1.trend==="BEAR")score-=20;
+ if(h4.trend==="BEAR")score-=20;
+ if(h1.trend==="BEAR")score-=15;
+ if(m15.trend==="BEAR")score-=10;
+ if(h1.macd==="BEAR")score-=15;
+ if(h1.rsi<50)score-=10;
+ if(h1.volume>=1.2&&h1.trend==="BEAR")score-=10;
+
+ score=Math.max(0,Math.min(100,score));
+ return {
+  symbol,price,tf,score,
+  signal:score>=70?"BUY":score<=30?"SELL":"HOLD"
+ };
 }
+function trendClass(t){return t==="BULL"?"green":"red"}
+function trendText(t){return t==="BULL"?"Bull":"Bear"}
+
 async function scan(){
+ if(busy)return;
+ busy=true;
  const status=document.getElementById("status");
- status.textContent="Scanning live market...";
+ status.textContent="Scanning 8 coins across 4 timeframes...";
+ document.getElementById("scanstatus").textContent="Scanning";
+
  try{
- const data=await Promise.all(coins.map(async c=>{
- try{return await getCoin(c)}
- catch(e){return {symbol:c,error:true}}
- }));
- const valid=data.filter(x=>!x.error);
- if(!valid.length)throw Error("No market data returned");
- const btc=valid.find(x=>x.symbol==="BTCUSDT");
- const eth=valid.find(x=>x.symbol==="ETHUSDT");
- document.getElementById("btc").textContent=btc?"$"+money(btc.price):"--";
- document.getElementById("eth").textContent=eth?"$"+money(eth.price):"--";
- document.getElementById("total").textContent=valid.length+" / 8";
- document.getElementById("updated").textContent=new Date().toLocaleTimeString();
- let buys=valid.filter(x=>x.signal==="BUY");
- let sells=valid.filter(x=>x.signal==="SELL");
- let holds=valid.filter(x=>x.signal==="HOLD");
- document.getElementById("buys").textContent=buys.length;
- document.getElementById("sells").textContent=sells.length;
- document.getElementById("holds").textContent=holds.length;
- document.getElementById("results").innerHTML=data.map(x=>{
- if(x.error)return `<tr><td>${x.symbol}</td><td colspan="4">Data unavailable</td></tr>`;
- const color=x.signal==="BUY"?"green":x.signal==="SELL"?"red":"muted";
- return `<tr>
- <td><b>${x.symbol.replace("USDT","")}</b></td>
- <td>$${money(x.price)}</td>
- <td class="${x.change>=0?"green":"red"}">${x.change.toFixed(2)}%</td>
- <td>${x.rsi.toFixed(1)}</td>
- <td class="signal ${color}">${x.signal}</td>
- </tr>`;
- }).join("");
- document.getElementById("details").innerHTML=valid.map(x=>{
- const sl=x.price*.985,tp=x.price*1.03;
- return `<div style="padding:10px 0;border-bottom:1px solid #26344c">
- <b>${x.symbol}</b> — <span class="${x.signal==="BUY"?"green":x.signal==="SELL"?"red":"muted"}">${x.signal}</span><br>
- <small class="muted">EMA 9: ${money(x.e9)} | EMA 21: ${money(x.e21)} | RSI: ${x.rsi.toFixed(1)}</small><br>
- <small>Reference price: $${money(x.price)} | Illustrative SL: $${money(sl)} | Illustrative TP: $${money(tp)}</small>
- </div>`;
- }).join("");
- status.textContent="Scanner active · "+valid.length+" coins analyzed · Refresh every 60 seconds.";
+  const data=await Promise.all(coins.map(async s=>{
+   try{return await analyze(s)}
+   catch(e){return {symbol:s,error:e.message}}
+  }));
+
+  const valid=data.filter(x=>!x.error);
+  if(!valid.length)throw Error("No market data available");
+
+  const btc=valid.find(x=>x.symbol==="BTCUSDT");
+  const eth=valid.find(x=>x.symbol==="ETHUSDT");
+
+  document.getElementById("btc").textContent=btc?"$"+fmt(btc.price):"--";
+  document.getElementById("eth").textContent=eth?"$"+fmt(eth.price):"--";
+
+  const buys=valid.filter(x=>x.signal==="BUY");
+  const sells=valid.filter(x=>x.signal==="SELL");
+  const holds=valid.filter(x=>x.signal==="HOLD");
+
+  document.getElementById("buys").textContent=buys.length;
+  document.getElementById("sells").textContent=sells.length;
+  document.getElementById("holds").textContent=holds.length;
+  document.getElementById("strong").textContent=buys.length;
+  document.getElementById("count").textContent=valid.length+"/8";
+
+  document.getElementById("results").innerHTML=data.map(x=>{
+   if(x.error)return `<tr><td>${x.symbol}</td><td colspan="7">Unavailable</td></tr>`;
+   const [a,b,c,d]=x.tf;
+   return `<tr>
+   <td><b>${x.symbol.replace("USDT","")}</b></td>
+   <td>$${fmt(x.price)}</td>
+   <td class="${trendClass(a.trend)}">${trendText(a.trend)}</td>
+   <td class="${trendClass(b.trend)}">${trendText(b.trend)}</td>
+   <td class="${trendClass(c.trend)}">${trendText(c.trend)}</td>
+   <td class="${trendClass(d.trend)}">${trendText(d.trend)}</td>
+   <td><b>${x.score}</b>/100</td>
+   <td class="${x.signal==="BUY"?"green":x.signal==="SELL"?"red":"muted"}"><b>${x.signal}</b></td>
+   </tr>`;
+  }).join("");
+
+  document.getElementById("details").innerHTML=valid.map(x=>{
+   const [a,b,c,d]=x.tf;
+   return `<div style="padding:13px 0;border-bottom:1px solid #26344c">
+   <b>${x.symbol} · <span class="${x.signal==="BUY"?"green":x.signal==="SELL"?"red":"muted"}">${x.signal}</span></b>
+   <div style="margin-top:8px">AI Score: <b>${x.score}/100</b></div>
+   <div class="bar"><div class="fill" style="width:${x.score}%"></div></div>
+   <small>1H RSI: ${b.rsi.toFixed(1)} | MACD: ${b.macd} | Volume ratio: ${b.volume.toFixed(2)}x</small><br>
+   <small>15M: ${a.trend} · 1H: ${b.trend} · 4H: ${c.trend} · 1D: ${d.trend}</small>
+   </div>`;
+  }).join("");
+
+  document.getElementById("scanstatus").textContent="Active";
+  status.textContent="Last scan: "+new Date().toLocaleString()+
+   " · "+valid.length+" coins analyzed. Auto scan every 60 seconds.";
  }catch(e){
- status.textContent="Connection error: "+e.message+". Press Refresh to retry.";
+  status.textContent="Scan error: "+e.message+". Check connection and retry.";
+  document.getElementById("scanstatus").textContent="Error";
+ }finally{
+  busy=false;
  }
 }
 scan();
