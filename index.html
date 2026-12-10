@@ -4,103 +4,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYR Pulse</title>
+<title>MYR-PULSE AI Trading</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-h1{color:#55e6a5;margin-bottom:5px}
-.card{background:#151d32;border:1px solid #293650;border-radius:14px;padding:16px;margin:14px 0}
+body{margin:0;background:#080d18;color:#e8edf7;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#111a2b;border-bottom:1px solid #26344c}
+h1{margin:0;color:#55e6b0;font-size:25px;letter-spacing:1px}
+.sub{color:#8c9bb3;font-size:12px;margin-top:7px}
+main{padding:18px;max-width:1100px;margin:auto}
+h2{font-size:17px;margin:25px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.big{font-size:24px;font-weight:bold;margin-top:8px}
-.green{color:#55e6a5}.red{color:#ff7185}.muted{color:#9ba9c5}
-button{background:#55e6a5;color:#07130e;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
-select,input{background:#0b1020;color:white;border:1px solid #42506b;padding:10px;border-radius:8px;width:100%;margin:6px 0}
-table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:11px 5px;border-bottom:1px solid #293650}
-.small{font-size:12px;color:#9ba9c5}
+.card{background:#121c2d;padding:16px;border:1px solid #26344c;border-radius:12px}
+.card small{color:#91a0b8}
+.value{font-size:22px;font-weight:bold;margin-top:9px}
+.green{color:#55e6b0}.red{color:#ff687d}.muted{color:#94a3b8}
+button{background:#55e6b0;color:#08121b;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
+.status{font-size:12px;color:#91a0b8;margin-top:12px}
+.tablewrap{overflow-x:auto;background:#121c2d;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #26344c}
+th{color:#91a0b8}
+.signal{font-weight:bold}
+footer{color:#77869d;font-size:11px;padding:25px 0;line-height:1.6}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header>
- <div><h1>MYR PULSE</h1><div class="muted">Crypto Scalping Dashboard</div></div>
- <div class="small">PAPER TRADING · LIVE OFF</div>
+<h1>MYR-PULSE ⚡</h1>
+<div class="sub">AI CRYPTO MARKET INTELLIGENCE · V1.0</div>
 </header>
 
-<div class="card">
- <div class="green">● PAPER MODE ACTIVE</div>
- <p class="small">Market feed belum disambungkan. Tiada harga atau signal live dipaparkan.</p>
+<main>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<h2>Market Overview</h2>
+<button onclick="scan()">↻ Refresh</button>
 </div>
 
 <div class="grid">
- <div class="card"><div class="muted">Paper Balance</div><div class="big">RM500.00</div></div>
- <div class="card"><div class="muted">Daily Loss Limit</div><div class="big">RM10.00</div></div>
- <div class="card"><div class="muted">Max Risk / Trade</div><div class="big">RM5.00</div></div>
- <div class="card"><div class="muted">Open Positions</div><div class="big" id="positions">0</div></div>
+<div class="card"><small>BTC PRICE</small><div class="value" id="btc">Loading...</div></div>
+<div class="card"><small>ETH PRICE</small><div class="value" id="eth">Loading...</div></div>
+<div class="card"><small>MARKET SCANNER</small><div class="value" id="total">0 / 8</div></div>
+<div class="card"><small>LAST UPDATE</small><div class="value" style="font-size:15px" id="updated">--</div></div>
 </div>
 
-<div class="card">
- <h3>Market Scanner</h3>
- <label class="small">Trading Pair</label>
- <select id="pair">
-  <option>BTC/MYR</option><option>ETH/MYR</option>
-  <option>SOL/MYR</option><option>XRP/MYR</option>
-  <option>ADA/MYR</option><option>DOGE/MYR</option>
-  <option>LINK/MYR</option><option>LTC/MYR</option>
- </select>
- <label class="small">Timeframe</label>
- <select><option>M5</option><option>M15</option></select>
- <div class="card">
-  <div class="muted">Signal</div>
-  <div class="big">WAIT</div>
-  <p class="small">Waiting for verified market data.</p>
- </div>
- <p class="small">Planned indicators: EMA 9/21 · RSI 14 · VWAP · ATR 14 · RVOL · Support/Resistance.</p>
+<h2>Live Crypto Scanner</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>COIN</th><th>PRICE (USDT)</th>
+<th>24H CHANGE</th><th>RSI</th>
+<th>AI SIGNAL</th>
+</tr>
+</thead>
+<tbody id="results">
+<tr><td colspan="5">Connecting to market data...</td></tr>
+</tbody>
+</table>
 </div>
 
-<div class="card">
- <h3>Paper Trading</h3>
- <p class="small">Simulation only. No real orders are sent.</p>
- <label class="small">Entry price (RM)</label>
- <input id="entry" type="number" placeholder="Enter simulated price">
- <label class="small">Stop loss (RM)</label>
- <input id="sl" type="number" placeholder="Stop loss price">
- <label class="small">Take profit (RM)</label>
- <input id="tp" type="number" placeholder="Take profit price">
- <button onclick="startTrade()">BUY · PAPER</button>
- <p id="result" class="small">No paper position opened.</p>
+<h2>Trading Analysis</h2>
+<div class="grid">
+<div class="card"><small>BUY SIGNALS</small><div class="value green" id="buys">0</div></div>
+<div class="card"><small>SELL SIGNALS</small><div class="value red" id="sells">0</div></div>
+<div class="card"><small>HOLD SIGNALS</small><div class="value" id="holds">0</div></div>
+<div class="card"><small>DATA SOURCE</small><div class="value" style="font-size:15px">Binance API</div></div>
 </div>
 
-<div class="card">
- <h3>Trade Journal</h3>
- <table><thead><tr><th>Pair</th><th>Entry</th><th>Status</th></tr></thead>
- <tbody id="journal"><tr><td colspan="3" class="muted">No trades yet</td></tr></tbody></table>
+<h2>Signal Details</h2>
+<div id="details" class="card">
+Waiting for market analysis...
 </div>
+
+<div class="status" id="status">Initializing scanner...</div>
+
+<footer>
+MYR-PULSE AI Trading V1.0<br>
+Signals use EMA 9, EMA 21 and RSI (14). This is an experimental technical analysis system, not a prediction guarantee or financial advice. Stop loss and take profit must be independently verified. Paper trading recommended.
+</footer>
+</main>
 
 <script>
-let trades=[];
-function startTrade(){
- const entry=Number(document.getElementById('entry').value);
- const sl=Number(document.getElementById('sl').value);
- const tp=Number(document.getElementById('tp').value);
- const pair=document.getElementById('pair').value;
- const risk=Math.abs(entry-sl);
- if(!entry||!sl||!tp||entry===sl||entry<=0||sl<=0||tp<=0){
-  document.getElementById('result').textContent='Please enter valid prices.';
-  return;
+const coins=["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","ADAUSDT","LINKUSDT"];
+const money=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
+const ema=(values,period)=>{
+ let k=2/(period+1),v=values[0];
+ for(let i=1;i<values.length;i++)v=values[i]*k+v*(1-k);
+ return v;
+};
+function rsi(values){
+ let gains=0,losses=0;
+ for(let i=values.length-14;i<values.length;i++){
+ let d=values[i]-values[i-1];
+ if(d>0)gains+=d;else losses-=d;
  }
- if(risk/entry*500>5){
-  document.getElementById('result').textContent='Risk too high. Adjust stop loss to keep risk within RM5.';
-  return;
- }
- trades.push({pair,entry});
- document.getElementById('positions').textContent=trades.length;
- document.getElementById('journal').innerHTML=trades.map(t=>
-  `<tr><td>${t.pair}</td><td>RM${t.entry}</td><td class="green">OPEN</td></tr>`
- ).join('');
- document.getElementById('result').textContent='Paper position recorded. This is a basic simulation.';
+ if(losses===0)return 100;
+ return 100-(100/(1+(gains/14)/(losses/14)));
 }
+async function getCoin(symbol){
+ const base="https://api.binance.com/api/v3/";
+ const [ticker,kline]=await Promise.all([
+ fetch(base+"ticker/24hr?symbol="+symbol),
+ fetch(base+"klines?symbol="+symbol+"&interval=1h&limit=100")
+ ]);
+ if(!ticker.ok||!kline.ok)throw Error("Market data unavailable");
+ const t=await ticker.json(),k=await kline.json();
+ const closes=k.map(x=>Number(x[4]));
+ const price=Number(t.lastPrice);
+ const e9=ema(closes.slice(-40),9);
+ const e21=ema(closes.slice(-60),21);
+ const r=rsi(closes);
+ let signal="HOLD";
+ if(e9>e21&&r>=50&&r<=68)signal="BUY";
+ else if(e9<e21&&r>=32&&r<=50)signal="SELL";
+ return {symbol,price,change:Number(t.priceChangePercent),rsi:r,e9,e21,signal};
+}
+async function scan(){
+ const status=document.getElementById("status");
+ status.textContent="Scanning live market...";
+ try{
+ const data=await Promise.all(coins.map(async c=>{
+ try{return await getCoin(c)}
+ catch(e){return {symbol:c,error:true}}
+ }));
+ const valid=data.filter(x=>!x.error);
+ if(!valid.length)throw Error("No market data returned");
+ const btc=valid.find(x=>x.symbol==="BTCUSDT");
+ const eth=valid.find(x=>x.symbol==="ETHUSDT");
+ document.getElementById("btc").textContent=btc?"$"+money(btc.price):"--";
+ document.getElementById("eth").textContent=eth?"$"+money(eth.price):"--";
+ document.getElementById("total").textContent=valid.length+" / 8";
+ document.getElementById("updated").textContent=new Date().toLocaleTimeString();
+ let buys=valid.filter(x=>x.signal==="BUY");
+ let sells=valid.filter(x=>x.signal==="SELL");
+ let holds=valid.filter(x=>x.signal==="HOLD");
+ document.getElementById("buys").textContent=buys.length;
+ document.getElementById("sells").textContent=sells.length;
+ document.getElementById("holds").textContent=holds.length;
+ document.getElementById("results").innerHTML=data.map(x=>{
+ if(x.error)return `<tr><td>${x.symbol}</td><td colspan="4">Data unavailable</td></tr>`;
+ const color=x.signal==="BUY"?"green":x.signal==="SELL"?"red":"muted";
+ return `<tr>
+ <td><b>${x.symbol.replace("USDT","")}</b></td>
+ <td>$${money(x.price)}</td>
+ <td class="${x.change>=0?"green":"red"}">${x.change.toFixed(2)}%</td>
+ <td>${x.rsi.toFixed(1)}</td>
+ <td class="signal ${color}">${x.signal}</td>
+ </tr>`;
+ }).join("");
+ document.getElementById("details").innerHTML=valid.map(x=>{
+ const sl=x.price*.985,tp=x.price*1.03;
+ return `<div style="padding:10px 0;border-bottom:1px solid #26344c">
+ <b>${x.symbol}</b> — <span class="${x.signal==="BUY"?"green":x.signal==="SELL"?"red":"muted"}">${x.signal}</span><br>
+ <small class="muted">EMA 9: ${money(x.e9)} | EMA 21: ${money(x.e21)} | RSI: ${x.rsi.toFixed(1)}</small><br>
+ <small>Reference price: $${money(x.price)} | Illustrative SL: $${money(sl)} | Illustrative TP: $${money(tp)}</small>
+ </div>`;
+ }).join("");
+ status.textContent="Scanner active · "+valid.length+" coins analyzed · Refresh every 60 seconds.";
+ }catch(e){
+ status.textContent="Connection error: "+e.message+". Press Refresh to retry.";
+ }
+}
+scan();
+setInterval(scan,60000);
 </script>
 </body>
 </html>
